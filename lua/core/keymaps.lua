@@ -93,25 +93,20 @@ vim.keymap.set('v', 'K', ":m '<-2<CR>gv=gv")
 vim.keymap.set('v', 'J', ":m '>+1<CR>gv=gv")
 
 -- greatest remap ever
--- Paste over selected text WITHOUT replacing your current yank/clipboard.
+-- Replace selected text with previously yanked text without overwriting the yank register.
 --
--- Default Vim behavior when pressing `p` in visual mode:
---   1. Delete selected text
---   2. Save deleted text into the unnamed register
---   3. Paste previous yank
+-- The yank register stores the last copied (yanked) text in Vim.
 --
--- Problem:
---   Your previous yank gets overwritten by the deleted text.
+-- Default Vim behavior in Visual mode:
+--   1. `p` deletes the selected text.
+--   2. The deleted text replaces the unnamed register, overwriting your previous yank.
+--   3. The previously yanked text is pasted.
 --
--- This remap fixes that by using the black hole register (`"_`):
---   "_dP
+-- This mapping solves that problem:
+--   1. `"_d` deletes the selection into the black hole register (discards it without overwriting the yank).
+--   2. `P` pastes the previously yanked text.
 --
--- Breakdown:
---   "_d -> delete selection WITHOUT yanking it
---   P   -> paste previously yanked text
---
--- Result:
---   You can repeatedly paste/replace text while keeping the same yank.
+-- Result: You can repeatedly replace different selections with the same yanked text.
 vim.keymap.set('x', '<leader>p', '"_dP', { desc = 'Paste without yanking' })
 -- "_d
 -- Deletes text BUT:
@@ -142,5 +137,5 @@ vim.keymap.set('n', '<leader>Q', '<cmd>bufdo if !&modified | bdelete | endif<CR>
 vim.keymap.set('n', '<leader>w', ':write<CR>', { desc = '[W]rite Buffer' }) -- write buffer
 
 -- Window management
-vim.keymap.set('n', '<leader>v', '<C-w>v', { desc = '[S]plit Window [V]ertically' }) -- split window vertically
+vim.keymap.set('n', '<leader>v', ':vsplit<CR>', { desc = '[S]plit Window [V]ertically' }) -- split window vertically
 vim.keymap.set('n', '<leader>x', ':close<CR>', { desc = '[C]lose Current [S]plit [W]indow' }) -- close current split window
