@@ -4,7 +4,7 @@ vim.pack.add {
     version = vim.version.range '*',
   },
   'https://github.com/nvim-lua/plenary.nvim',
-  -- Picker backend (also set up in snacks.lua); added here so it is on the runtimepath before setup
+  -- [snacks.nvim] Picker backend (also set up in snacks.lua); added here so it is on the runtimepath before setup
   'https://github.com/folke/snacks.nvim',
 }
 
@@ -16,6 +16,7 @@ require('obsidian').setup {
       path = '~/Code/gists',
     },
   },
+  -- [snacks.nvim] Use snacks.picker (replaced telescope); see lua/plugins/snacks.lua
   picker = {
     name = 'snacks.picker',
   },
