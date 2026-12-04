@@ -27,7 +27,7 @@ lua/
     conform.lua           -- Formatting (format-on-save + <leader>f)
     lint.lua              -- nvim-lint linters, triggered on BufEnter/BufWritePost/InsertLeave
     dap.lua               -- Debug Adapter Protocol (nvim-dap + dapui + Python)
-    telescope.lua         -- Fuzzy finder + LSP pickers on LspAttach
+    snacks.lua            -- snacks.picker fuzzy finder + LSP pickers on LspAttach, snacks.image previews
     mini.lua              -- mini.nvim: icons, ai textobjects, surround, statusline
     misc.lua              -- Colorscheme (tokyonight-night), autopairs, comments, lazydev
     treesitter.lua        -- Syntax highlighting and parsing
@@ -51,7 +51,7 @@ To format Lua files manually: `stylua lua/`
 | `<leader>f` | Format buffer |
 | `<leader>l` | Lint buffer |
 | `<leader>e` | Toggle Neo-tree |
-| `<leader>sg` / `<leader>sf` | Live grep / find files (Telescope) |
+| `<leader>sg` / `<leader>sf` | Live grep / find files (snacks.picker) |
 | `<leader>sh` | Search help tags |
 | `<leader>sn` | Search Neovim config files |
 | `<leader><leader>` | Find open buffers |
@@ -62,7 +62,7 @@ To format Lua files manually: `stylua lua/`
 | `<leader>q` / `<leader>Q` | Delete buffer / delete all unmodified buffers |
 | `<leader>w` | Write buffer |
 | `<leader>v` / `<leader>x` | Split vertical / close split |
-| `grr/grd/gri/grt` | LSP references/definition/implementation/type (Telescope) |
+| `grr/grd/gri/grt` | LSP references/definition/implementation/type (snacks.picker) |
 | `grn` / `gra` | LSP rename / code action |
 
 ## LSP
@@ -76,7 +76,8 @@ Python debugging uses `dap-python` with `uv` as the Python provider. Breakpoints
 ## Prerequisites
 
 - Neovim with `vim.pack` support (0.11+)
-- `ripgrep` (required for Telescope live grep)
-- `make` (for telescope-fzf-native and LuaSnip build steps)
+- `ripgrep` and `fd` (required for snacks.picker grep / files)
+- `make` (for the LuaSnip build step)
+- ImageMagick (`magick`) and a kitty-graphics terminal (Ghostty) for snacks.image previews; in tmux, `allow-passthrough on`
 - `uv` (for Python DAP)
 - Nerd Font (for icons — `vim.g.have_nerd_font = true`)
