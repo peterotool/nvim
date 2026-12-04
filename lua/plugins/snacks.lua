@@ -39,6 +39,9 @@ require('snacks').setup {
     enabled = true,
     -- Replace vim.ui.select (code actions, etc.) with the snacks picker
     ui_select = true,
+    -- Always list on the left, preview on the right
+    -- (snacks switches to 'vertical' below 120 columns unless this is fixed)
+    layout = { preset = 'default' },
     sources = {
       files = {
         hidden = true,
